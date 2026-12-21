@@ -1,0 +1,12 @@
+{
+  "schema": "taste-pack/v1",
+  "pack_id": "selftest-mini",
+  "created": "2026-12-21T00:00:00.000Z",
+  "sealed": "Synthetic fixture for tool self-test only. Not a real evaluation.",
+  "mapping": {
+    "X": { "side": "A", "label": "ours", "source": "synthetic-ours.mp4", "sha256": null, "duration_s": 10, "has_audio": true },
+    "Y": { "side": "B", "label": "ref", "source": "synthetic-ref.mp4", "sha256": null, "duration_s": 10, "has_audio": true }
+  },
+  "extract": {},
+  "checks": { "same_duration_within_1s": true, "both_have_audio": true }
+}

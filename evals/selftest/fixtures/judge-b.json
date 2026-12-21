@@ -1,0 +1,19 @@
+{
+  "schema": "taste-judge/v1",
+  "pack_id": "selftest-mini",
+  "judge_model": "selftest-fixture-b",
+  "order": "Y_then_X",
+  "full_watch": true,
+  "audio_available": true,
+  "scores": {
+    "X": { "style_fidelity": 7, "concept_wow": 6, "motion_craft": 7, "design_typography": 8, "finish_texture": 7, "sound_sync": 5, "technical": 7 },
+    "Y": { "style_fidelity": 8, "concept_wow": 7, "motion_craft": 7, "design_typography": 7, "finish_texture": 8, "sound_sync": 5, "technical": 8 }
+  },
+  "more_reference_like": "Y",
+  "confidence": 4,
+  "issues": {
+    "X": [{ "t": 5.0, "issue": "self-test fixture issue", "fix": "self-test fix" }],
+    "Y": [{ "t": 1.5, "issue": "self-test fixture issue", "fix": "self-test fix" }]
+  },
+  "evidence": { "X": "selftest", "Y": "selftest" }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "taste-judge/v1",
+  "title": "Taste blind judge response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "pack_id", "judge_model", "order", "full_watch", "audio_available", "scores", "more_reference_like", "confidence", "issues", "evidence"],
+  "properties": {
+    "schema": { "const": "taste-judge/v1" },
+    "pack_id": { "type": "string", "minLength": 1 },
+    "judge_model": { "type": "string", "minLength": 1 },
+    "order": { "enum": ["X_then_Y", "Y_then_X"] },
+    "full_watch": { "type": "boolean" },
+    "audio_available": { "type": "boolean" },
+    "scores": {
+      "type": "object", "additionalProperties": false, "required": ["X", "Y"],
+      "properties": { "X": { "$ref": "#/$defs/dimScores" }, "Y": { "$ref": "#/$defs/dimScores" } }
+    },
+    "more_reference_like": { "enum": ["X", "Y", "tie"] },
+    "confidence": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "issues": {
+      "type": "object", "additionalProperties": false, "required": ["X", "Y"],
+      "properties": { "X": { "$ref": "#/$defs/issues" }, "Y": { "$ref": "#/$defs/issues" } }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false, "required": ["X", "Y"],
+      "properties": { "X": { "type": "string" }, "Y": { "type": "string" } }
+    }
+  },
+  "$defs": {
+    "dim": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "dimScores": {
+      "type": "object", "additionalProperties": false,
+      "required": ["style_fidelity", "concept_wow", "motion_craft", "design_typography", "finish_texture", "sound_sync", "technical"],
+      "properties": {
+        "style_fidelity": { "$ref": "#/$defs/dim" }, "concept_wow": { "$ref": "#/$defs/dim" },
+        "motion_craft": { "$ref": "#/$defs/dim" }, "design_typography": { "$ref": "#/$defs/dim" },
+        "finish_texture": { "$ref": "#/$defs/dim" }, "sound_sync": { "$ref": "#/$defs/dim" },
+        "technical": { "$ref": "#/$defs/dim" }
+      }
+    },
+    "issues": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["t", "issue", "fix"],
+        "properties": {
+          "t": { "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "string", "minLength": 1 }] },
+          "issue": { "type": "string", "minLength": 2 }, "fix": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

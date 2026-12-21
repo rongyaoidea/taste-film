@@ -1,0 +1,18 @@
+node_modules/
+out/
+*.log
+.DS_Store
+Thumbs.db
+.render-*/
+
+# personal / generated eval data — keep templates & selftest tracked
+evals/packs/*
+!evals/packs/.gitkeep
+evals/judges/*
+!evals/judges/.gitkeep
+evals/refresh-*.json
+evals/ledger.jsonl
+!evals/ledger.example.jsonl
+
+# personal anchor registry (copy from registry.example.json)
+anchors/registry.json

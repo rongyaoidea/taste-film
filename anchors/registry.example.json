@@ -1,0 +1,62 @@
+{
+  "schema": "taste-anchors/v1",
+  "updated": "2026-12-21",
+  "valid_until": "2027-03-31",
+  "refresh_policy": {
+    "cadence_days": 90,
+    "triggers": [
+      "Opus 或 Fable 发布新一代主力模型",
+      "上游参考仓库有新的 Opus/Fable 成片或模板更新（见 watch_sources）",
+      "锚点片自身出现新的盲评分化"
+    ],
+    "rule": "只替换夹具，不改写不变量；换锚点后必须按 anchors/README.md 的漂移流程重测，并在 spec/CALIBRATION.md 记录。"
+  },
+  "watch_sources": [
+    { "id": "awesome-opus5-5-videos", "repo": "https://github.com/yihui-dev/awesome-opus5-5-videos" },
+    { "id": "awesome-claude-5-5-videos", "repo": "https://github.com/athemeroy/awesome-claude-5-5-videos" },
+    { "id": "awesome-fable5-2-videos", "repo": "https://github.com/yihui-dev/awesome-fable5-2-videos" },
+    { "id": "mg-styles-15", "repo": "https://github.com/Vincentwei1021/mg-styles-15" }
+  ],
+  "anchors": [
+    {
+      "id": "A1", "role": "external_ref", "family": "opus-class", "label": "09-bauhaus (mg-styles-15)",
+      "path": null, "path_hint": "<clone>/mg-styles-15/videos/09-bauhaus.mp4",
+      "duration_s": 10.0, "sha256_24": null, "bytes": null,
+      "source": "Vincentwei1021/mg-styles-15 (MIT) · 15 支 Opus 5.5 成片之一，AI 评审 7.57–8.21",
+      "use": "几何/印刷类短片首选锚点；五轮历史盲评中作参考片（均分 6.86–7.43 波动）",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "A2", "role": "external_ref", "family": "opus-class", "label": "22-hud (mg-styles-15)",
+      "path": null, "path_hint": "<clone>/mg-styles-15/videos/22-hud.mp4",
+      "duration_s": 10.0, "sha256_24": null, "bytes": null,
+      "source": "Vincentwei1021/mg-styles-15 (MIT)",
+      "use": "HUD / 数据仪表类锚点",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "A3", "role": "external_ref", "family": "opus-class", "label": "19-paperclip (mg-styles-15)",
+      "path": null, "path_hint": "<clone>/mg-styles-15/videos/19-paperclip.mp4",
+      "duration_s": 10.0, "sha256_24": null, "bytes": null,
+      "source": "Vincentwei1021/mg-styles-15 (MIT)",
+      "use": "贴纸人科普 / 解释类锚点",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "B1", "role": "in_house", "family": "internal", "label": "包豪斯迭代 v5（自备）",
+      "path": null, "path_hint": "<your film>/bauhaus-v5.mp4",
+      "duration_s": 10.0, "sha256_24": null, "bytes": null,
+      "source": "内部迭代基线；历史盲评 6.86（同分参考，但被裁判判参考片更像成品）",
+      "use": "内部进步基线 / 校准锚点对的低端锚",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "B2", "role": "in_house", "family": "internal", "label": "商业成片 15s（自备）",
+      "path": null, "path_hint": "<your film>/product-15s.mp4",
+      "duration_s": 15.0, "sha256_24": null, "bytes": null,
+      "source": "内部 15 s 商业片（未盲评）",
+      "use": "商业产品 / 15 s 长度锚点；不与 10 s 片混比",
+      "added": "2026-12-21"
+    }
+  ]
+}

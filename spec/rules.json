@@ -1,0 +1,27 @@
+{
+  "spec": "2.0",
+  "updated": "2026-12-21",
+  "noise_threshold": 0.4,
+  "rules": [
+    { "id": "INV-01", "title": "首 0.5 秒钩子", "dimension": "concept_wow", "severity": "taste", "check": "autopsy+judge", "summary": "首帧不为空；0.5 s 内主体可辨认；开场先给最强的图像/概念之一。" },
+    { "id": "INV-02", "title": "每个镜头都有事件", "dimension": "concept_wow", "severity": "taste", "check": "director_card+judge", "summary": "段与段之间必须发生得到/失去/变形/爆发/反转；没有事件的空镜删除或重做。" },
+    { "id": "INV-03", "title": "一次只给一个读点", "dimension": "design_typography", "severity": "taste", "check": "director_card+judge", "summary": "一个状态=一句主文案(≤20汉字)+≤2行辅文；原因与结果先后出现，不叠放。" },
+    { "id": "INV-04", "title": "快动作，慢含义", "dimension": "motion_craft", "severity": "taste", "check": "autopsy+judge", "summary": "动作 0.2–0.5 s 完成，结果停 ≥1.2 s；10 s 内至少两种速度与一个舒展段。" },
+    { "id": "INV-05", "title": "转场来自媒介本身", "dimension": "motion_craft", "severity": "gate", "check": "judge", "summary": "转场必须能说出媒介原因（液/层/印/镜/机械）；禁用通用淡入淡出与幻灯片推移。" },
+    { "id": "INV-06", "title": "错峰运动", "dimension": "motion_craft", "severity": "taste", "check": "judge+autopsy", "summary": "任何时刻有且只有一个大块面在动；主角/配角/背景错峰 0.05–0.15 s；同一种入场全片只用一次。" },
+    { "id": "INV-07", "title": "主次、负空间、不对称", "dimension": "design_typography", "severity": "taste", "check": "director_card+judge", "summary": "关键瞬间主体高≥画面 1/3；安全边 96 px；同时只有一个视觉主角；允许不对称。" },
+    { "id": "INV-08", "title": "限定色板与对比保护", "dimension": "finish_texture", "severity": "gate", "check": "autopsy+frame_review", "summary": "3–5 主色+纸/墨；禁纯黑纯白；亮层带上的文字必须有暗角/深墨字/暗影，最亮帧必须可读。" },
+    { "id": "INV-09", "title": "质感来自媒介", "dimension": "finish_texture", "severity": "taste", "check": "judge+frame_review", "summary": "纸纤维/油墨叠印/套印偏移来自题材媒介；不做全屏随机噪点或廉价辉光。" },
+    { "id": "INV-10", "title": "声音半部片", "dimension": "sound_sync", "severity": "gate", "check": "autopsy+audio_qa", "summary": "三层声音（音乐/拟音/重音）；段落式编曲；每个硬切与主事件有对应；onset ≤2 帧；−14 LUFS ±1，真峰 ≤ −1 dBFS。" },
+    { "id": "INV-11", "title": "唯一哇点在 55%–70%", "dimension": "concept_wow", "severity": "taste", "check": "director_card+judge", "summary": "全片只有一次结构性惊喜并放在片长 55%–70%；由概念驱动，不是更大的发光。" },
+    { "id": "INV-12", "title": "结尾微动定格", "dimension": "motion_craft", "severity": "taste", "check": "autopsy+judge", "summary": "不淡出到黑不透支；最后一帧可截图当海报，带波纹/微粒/呼吸级微动。" },
+    { "id": "INV-13", "title": "反 PPT 版式禁令", "dimension": "design_typography", "severity": "gate", "check": "autopsy+judge", "summary": "禁止左文右卡模板、常驻顶栏/进度条、同位置淡入同卡片、10 s 少于 4 状态、大段正文与主视觉同权。" },
+    { "id": "INV-14", "title": "状态密度与阅读预算", "dimension": "motion_craft", "severity": "taste", "check": "autopsy+director_card", "summary": "每 10 s 4–6 个完整构图状态；4–6 字/秒；每 1.5 s 最多 1 个新概念；人生气嫌快就整体放慢。" },
+    { "id": "INV-15", "title": "字体与排版纪律", "dimension": "design_typography", "severity": "gate", "check": "page_selfcheck+frame_review", "summary": "字体预加载无回退；巨型衬线+黑体+等宽三级；中文全角标点；正文不拉字距；脚注≥16px 且不透明度≥0.35。" },
+    { "id": "INV-16", "title": "数据与科学诚实", "dimension": "style_fidelity", "severity": "gate", "check": "content_review", "summary": "示意曲线/重绘结构须标注；实验对象与适用边界写入画面；不伪造原始数据图。" },
+    { "id": "INV-17", "title": "时间纯函数与确定性", "dimension": "technical", "severity": "gate", "check": "grep+rerender", "summary": "帧= f(t) 纯函数；禁 Date.now/Math.random/performance.now；随机布局用固定种子 mulberry32。" },
+    { "id": "INV-18", "title": "交付技术规格", "dimension": "technical", "severity": "gate", "check": "qa", "summary": "时长误差 ≤1 帧；1920×1080@合同帧率；H.264 High yuv420p BT.709 tv faststart；AAC 48 kHz 立体声；无≥0.5s 黑段/≥0.4s 静音。" }
+  ],
+  "antipatterns": ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AP-08", "AP-09", "AP-10", "AP-11"],
+  "limits": { "core_rules_max": 18, "lanes_max": 8, "antipatterns_max": 30, "max_rule_changes_per_distill": 5, "evidence_rounds_to_promote": 2 }
+}

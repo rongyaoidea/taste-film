@@ -1,0 +1,46 @@
+{
+  "schema": "taste-judges/v1",
+  "updated": "2026-12-21",
+  "noise_threshold": 0.4,
+  "calibration_cadence_days": 90,
+  "note": "槽位不代表固定型号。Opus/Fable 会换代：每次评审时把实际使用的模型名+版本写进 judge JSON 的 judge_model 与 rubric/judges.json 的 last_used。优先用当前公认最强的 Claude 主力（Opus 或 Fable）两个独立实例；不要在同一轮里混用不同 prompt 版本。",
+  "slots": [
+    {
+      "slot": "judge-a",
+      "role": "blind_judge",
+      "preferred_family": "anthropic-opus-or-fable",
+      "prompt": "rubric/JUDGE_PROMPT.md",
+      "schema": "rubric/judge-schema.json",
+      "status": "awaiting_model_access",
+      "last_used": null,
+      "last_calibrated": null
+    },
+    {
+      "slot": "judge-b",
+      "role": "blind_judge",
+      "preferred_family": "anthropic-opus-or-fable-sibling",
+      "prompt": "rubric/JUDGE_PROMPT.md",
+      "schema": "rubric/judge-schema.json",
+      "status": "awaiting_model_access",
+      "last_used": null,
+      "last_calibrated": null
+    },
+    {
+      "slot": "coach",
+      "role": "red_team_director",
+      "preferred_family": "anthropic-opus-or-fable",
+      "prompt": "rubric/COACH_PROMPT.md",
+      "status": "awaiting_model_access",
+      "last_used": null
+    },
+    {
+      "slot": "distiller",
+      "role": "spec_distiller",
+      "preferred_family": "anthropic-opus-or-fable",
+      "prompt": "rubric/DISTILL_PROMPT.md",
+      "status": "awaiting_model_access",
+      "last_used": null
+    }
+  ],
+  "calibration_pair": { "id": "calib-bauhaus-A1-vs-B1", "expected_winner": "reference", "rule": "If a judge picks our iterative film as more_reference_like over the external anchor, discard the round and recalibrate (see spec/CALIBRATION.md)." }
+}

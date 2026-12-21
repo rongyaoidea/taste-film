@@ -1,0 +1,535 @@
+{
+  "schema": "taste-autopsy/v1",
+  "file": "examples/your-film.mp4",
+  "duration_s": 86.67,
+  "fps": 60,
+  "video": {
+    "w": 1920,
+    "h": 1080,
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "palette_checked": [
+    "#07090d",
+    "#f2e8d2",
+    "#f2b544",
+    "#e5622b",
+    "#6fe3c4",
+    "#efe4ce",
+    "#8b949e",
+    "#17130f"
+  ],
+  "metrics": {
+    "sampled_frames": 867,
+    "states": 42,
+    "state_density_per_10s": 4.85,
+    "state_segments": [
+      {
+        "start": 0,
+        "end": 0.7,
+        "dur": 0.7
+      },
+      {
+        "start": 0.7,
+        "end": 1.4,
+        "dur": 0.7
+      },
+      {
+        "start": 1.4,
+        "end": 2.1,
+        "dur": 0.7
+      },
+      {
+        "start": 2.1,
+        "end": 2.9,
+        "dur": 0.8
+      },
+      {
+        "start": 2.9,
+        "end": 3.6,
+        "dur": 0.7
+      },
+      {
+        "start": 3.6,
+        "end": 4.3,
+        "dur": 0.7
+      },
+      {
+        "start": 4.3,
+        "end": 4.9,
+        "dur": 0.6
+      },
+      {
+        "start": 4.9,
+        "end": 6.7,
+        "dur": 1.8
+      },
+      {
+        "start": 6.7,
+        "end": 7.3,
+        "dur": 0.6
+      },
+      {
+        "start": 7.3,
+        "end": 8.4,
+        "dur": 1.1
+      },
+      {
+        "start": 8.4,
+        "end": 9,
+        "dur": 0.6
+      },
+      {
+        "start": 9,
+        "end": 10.4,
+        "dur": 1.4
+      },
+      {
+        "start": 10.4,
+        "end": 11,
+        "dur": 0.6
+      },
+      {
+        "start": 11,
+        "end": 12.4,
+        "dur": 1.4
+      },
+      {
+        "start": 12.4,
+        "end": 13,
+        "dur": 0.6
+      },
+      {
+        "start": 13,
+        "end": 14.5,
+        "dur": 1.5
+      },
+      {
+        "start": 14.5,
+        "end": 15.2,
+        "dur": 0.7
+      },
+      {
+        "start": 15.2,
+        "end": 16.7,
+        "dur": 1.5
+      },
+      {
+        "start": 16.7,
+        "end": 21.8,
+        "dur": 5.1
+      },
+      {
+        "start": 21.8,
+        "end": 26.7,
+        "dur": 4.9
+      },
+      {
+        "start": 26.7,
+        "end": 28.6,
+        "dur": 1.9
+      },
+      {
+        "start": 28.6,
+        "end": 31.8,
+        "dur": 3.2
+      },
+      {
+        "start": 31.8,
+        "end": 36.7,
+        "dur": 4.9
+      },
+      {
+        "start": 36.7,
+        "end": 37.3,
+        "dur": 0.6
+      },
+      {
+        "start": 37.3,
+        "end": 38.2,
+        "dur": 0.9
+      },
+      {
+        "start": 38.2,
+        "end": 43.8,
+        "dur": 5.6
+      },
+      {
+        "start": 43.8,
+        "end": 46.7,
+        "dur": 2.9
+      },
+      {
+        "start": 46.7,
+        "end": 48.7,
+        "dur": 2
+      },
+      {
+        "start": 48.7,
+        "end": 51.3,
+        "dur": 2.6
+      },
+      {
+        "start": 51.3,
+        "end": 56.7,
+        "dur": 5.4
+      },
+      {
+        "start": 56.7,
+        "end": 65.6,
+        "dur": 8.9
+      },
+      {
+        "start": 65.6,
+        "end": 66.2,
+        "dur": 0.6
+      },
+      {
+        "start": 66.7,
+        "end": 68.8,
+        "dur": 2.1
+      },
+      {
+        "start": 68.8,
+        "end": 70.9,
+        "dur": 2.1
+      },
+      {
+        "start": 70.9,
+        "end": 72.9,
+        "dur": 2
+      },
+      {
+        "start": 72.9,
+        "end": 75,
+        "dur": 2.1
+      },
+      {
+        "start": 75,
+        "end": 76.8,
+        "dur": 1.8
+      },
+      {
+        "start": 76.8,
+        "end": 78.3,
+        "dur": 1.5
+      },
+      {
+        "start": 78.3,
+        "end": 80.5,
+        "dur": 2.2
+      },
+      {
+        "start": 80.5,
+        "end": 81.4,
+        "dur": 0.9
+      },
+      {
+        "start": 81.9,
+        "end": 83,
+        "dur": 1.1
+      },
+      {
+        "start": 83,
+        "end": 86.7,
+        "dur": 3.7
+      }
+    ],
+    "hard_cuts": 19,
+    "hard_cut_times": [
+      4.9,
+      6.7,
+      8.6,
+      10.6,
+      12.5,
+      16.7,
+      21.8,
+      26.7,
+      36.7,
+      46.7,
+      51.3,
+      56.7,
+      66.1,
+      66.7,
+      68.8,
+      70.9,
+      72.9,
+      75.1,
+      81.4
+    ],
+    "still_spans": [
+      {
+        "start": 5.5,
+        "end": 6.6,
+        "dur": 1.1
+      },
+      {
+        "start": 7.5,
+        "end": 8.2,
+        "dur": 0.7
+      },
+      {
+        "start": 9.2,
+        "end": 9.9,
+        "dur": 0.7
+      },
+      {
+        "start": 11.2,
+        "end": 11.9,
+        "dur": 0.7
+      },
+      {
+        "start": 17.5,
+        "end": 17.8,
+        "dur": 0.3
+      },
+      {
+        "start": 19,
+        "end": 21.7,
+        "dur": 2.7
+      },
+      {
+        "start": 27.7,
+        "end": 28.2,
+        "dur": 0.5
+      },
+      {
+        "start": 29.4,
+        "end": 30.7,
+        "dur": 1.3
+      },
+      {
+        "start": 30.9,
+        "end": 31.6,
+        "dur": 0.7
+      },
+      {
+        "start": 32.6,
+        "end": 33.6,
+        "dur": 1
+      },
+      {
+        "start": 35.3,
+        "end": 36.6,
+        "dur": 1.3
+      },
+      {
+        "start": 47,
+        "end": 48.1,
+        "dur": 1.1
+      },
+      {
+        "start": 50.5,
+        "end": 51.2,
+        "dur": 0.7
+      },
+      {
+        "start": 51.7,
+        "end": 53.7,
+        "dur": 2
+      },
+      {
+        "start": 54.1,
+        "end": 54.5,
+        "dur": 0.4
+      },
+      {
+        "start": 55.1,
+        "end": 56.6,
+        "dur": 1.5
+      },
+      {
+        "start": 57.3,
+        "end": 57.7,
+        "dur": 0.4
+      },
+      {
+        "start": 61.1,
+        "end": 61.9,
+        "dur": 0.8
+      },
+      {
+        "start": 62.3,
+        "end": 62.8,
+        "dur": 0.5
+      },
+      {
+        "start": 69.6,
+        "end": 70.2,
+        "dur": 0.6
+      },
+      {
+        "start": 71.9,
+        "end": 72.4,
+        "dur": 0.5
+      },
+      {
+        "start": 75.8,
+        "end": 76.6,
+        "dur": 0.8
+      }
+    ],
+    "longest_still_s": 2.7,
+    "motion": {
+      "block_s": 0.5,
+      "mean_diff": 3.42,
+      "std_diff": 6.13,
+      "cv": 1.79,
+      "peak": 37.66,
+      "p10": 0.08,
+      "peak_over_p10": 458.54
+    },
+    "ink_mean": 0.234,
+    "ink_p10": 0.07,
+    "ink_p90": 0.372,
+    "palette_mean_dist": 37.33,
+    "black_frames_sampled": 0,
+    "loudness": {
+      "integrated_lufs": -14,
+      "true_peak_dbfs": -2.4,
+      "lra_lu": 3.5
+    },
+    "audio": {
+      "onsets_detected": 420,
+      "cut_sync": {
+        "cuts": 19,
+        "matched": 19,
+        "rate": 1,
+        "tolerance_s": 0.13,
+        "detail": [
+          {
+            "cut": 4.9,
+            "nearestOnset": 4.97,
+            "delta": 0.07,
+            "hit": true
+          },
+          {
+            "cut": 6.7,
+            "nearestOnset": 6.66,
+            "delta": -0.04,
+            "hit": true
+          },
+          {
+            "cut": 8.6,
+            "nearestOnset": 8.51,
+            "delta": -0.09,
+            "hit": true
+          },
+          {
+            "cut": 10.6,
+            "nearestOnset": 10.55,
+            "delta": -0.05,
+            "hit": true
+          },
+          {
+            "cut": 12.5,
+            "nearestOnset": 12.57,
+            "delta": 0.07,
+            "hit": true
+          },
+          {
+            "cut": 16.7,
+            "nearestOnset": 16.67,
+            "delta": -0.03,
+            "hit": true
+          },
+          {
+            "cut": 21.8,
+            "nearestOnset": 21.87,
+            "delta": 0.07,
+            "hit": true
+          },
+          {
+            "cut": 26.7,
+            "nearestOnset": 26.67,
+            "delta": -0.03,
+            "hit": true
+          },
+          {
+            "cut": 36.7,
+            "nearestOnset": 36.63,
+            "delta": -0.07,
+            "hit": true
+          },
+          {
+            "cut": 46.7,
+            "nearestOnset": 46.78,
+            "delta": 0.08,
+            "hit": true
+          },
+          {
+            "cut": 51.3,
+            "nearestOnset": 51.39,
+            "delta": 0.09,
+            "hit": true
+          },
+          {
+            "cut": 56.7,
+            "nearestOnset": 56.69,
+            "delta": -0.01,
+            "hit": true
+          },
+          {
+            "cut": 66.1,
+            "nearestOnset": 66.14,
+            "delta": 0.04,
+            "hit": true
+          },
+          {
+            "cut": 66.7,
+            "nearestOnset": 66.73,
+            "delta": 0.03,
+            "hit": true
+          },
+          {
+            "cut": 68.8,
+            "nearestOnset": 68.76,
+            "delta": -0.04,
+            "hit": true
+          },
+          {
+            "cut": 70.9,
+            "nearestOnset": 71,
+            "delta": 0.1,
+            "hit": true
+          },
+          {
+            "cut": 72.9,
+            "nearestOnset": 72.86,
+            "delta": -0.04,
+            "hit": true
+          },
+          {
+            "cut": 75.1,
+            "nearestOnset": 75.15,
+            "delta": 0.05,
+            "hit": true
+          },
+          {
+            "cut": 81.4,
+            "nearestOnset": 81.3,
+            "delta": -0.1,
+            "hit": true
+          }
+        ]
+      },
+      "rms_db_0p5s": {
+        "min": -41.35,
+        "max": -12.23,
+        "std": 2.61
+      }
+    }
+  },
+  "flags": [
+    {
+      "code": "LONG_STILL_SPAN",
+      "detail": "2.7s > 0.8s (若为设计内定格/微动请人工确认)",
+      "rule": "INV-04/12"
+    }
+  ],
+  "note": "Sample output (sanitized) from scripts/ppt-autopsy.mjs on a real 86.67 s slow-cut science film. Local paths and per-block RMS trimmed."
+}
