@@ -1,5 +1,22 @@
 # 规格变更记录
 
+## v2.1 — 2026-12-25（实验扩展包；核心规则零改动）
+
+**触发**：Opus 5.6 于 2026-12-21 发布；GitHub 上出现 `yihui-dev/awesome-opus5-6-videos`（254 条作者自称 5.6 作品索引，2026-12-22 建库）。索引显示三类新形态：混合工作流（Blender / Unreal / C++ / HyperFrames + 代码）、20–60 s 长时长与连续长镜、9 个 Skillry Motion Skill 标签。**证据为单源、单日、作者自称、无成片（E1）**，按 `evidence_rounds_to_promote = 2` 不足以改任何核心规则或加反例卡。
+
+**新增（全部标 experimental，`2027-03-31` 到期复核）**：
+1. `spec/EXTENSIONS.md`：EXT-M 混合工作流（6 项管线检查：帧率总帧数 / BT.709 色彩链 / 文字层 / 固定种子 / 运动不凑状态 / 离线混音对成片）；EXT-LT 连续长镜（20–60 s、0–1 硬切、状态密度照旧、声音锚点改为每状态转换、字不能被动出画）。
+2. `spec/vocab/opus56-motion-skills.md`：9 个运动语法候选 + 策展频次（Smash Title 58 / Branch by Branch 58 / Chapter Label Stack 55 / Living Wordmark 21 / KPI Quad Strip 19 / Five Phone Fan 17 / Copy Card Correction 12 / Folder Grid Filing 8 / Share Shift Stacked Columns 6），仅作导演卡可选词，不新增 lane。
+3. `spec/EVIDENCE-OPUS56.md`：数据快照与限制（254 条、231 作者、时长 5–60 s / 中位 29 s、20–60 s 占 198 条、254 条 prompt 全是 Skillry 重混提示而非原始 prompt、无成片、商业链接）。
+4. `spec/DIRECTOR_CARD.md` §0 增「制作路径 / 镜头型」两行；§9 增 EXT-M / EXT-LT 按需自检（「开写前 8 问」原样保留）。
+5. `TASTE.md` 增 §12 扩展索引；`rubric/JUDGE_PROMPT.md` 校准纪律补一句「连续长镜按构图/主体/关系变化计状态，不因无硬切扣分，也不因运镜本身加分」。
+6. `anchors/registry.example.json` 的 `watch_sources` 增 `yihui-dev/awesome-opus5-6-videos`（只读监控，不设为锚点）。
+7. `scripts/check-spec.mjs` 增扩展文件存在性、到期日、导演卡扩展字段与 watch_sources 监控项校验。
+
+**不动**：十诫、INV-01…INV-18、11 张反例卡、5 张 lane 卡、7 维 rubric 与锚点 sha。
+
+**如何转正**：用 EXT-M 与 EXT-LT 各做 ≥2 轮独立成片（机器门全过 + 盲评相对锚点 Δ ≥0.4 或胜票），再把其中稳定者按 `rubric/DISTILL_PROMPT.md` 提案写回 `rules.json` / 反例卡 / 新 lane（lane 上限 8）。
+
 ## v2.0 — 2026-12-21
 
 **触发**：开酥 V1 被用户批评「像 PPT」；V2（LAMINATION，快板 52 s → 慢板 86.67 s）按 TASTE 重做后，用户要求把审美规格做成主动调用、可持续自优化的系统，并明确其服务对象是 Flash 级低成本模型；Opus/Fable 等强模型与 GitHub 参考片会持续更新。

@@ -1,8 +1,8 @@
-# 审美规格 v2.0 — 纯代码视频的导演语法与验收门
+# 审美规格 v2.1 — 纯代码与混合管线视频的导演语法与验收门
 
-> 适用：**模型写动画代码 → 无头浏览器逐帧截帧 → ffmpeg 编码**的纯代码视频（Canvas 2D / WebGL / SVG / Remotion 等）。
+> 适用：**模型写动画代码 → 逐帧渲染/无头截帧 → ffmpeg 编码**的视频（Canvas 2D / WebGL / SVG / Remotion / HyperFrames 等）；混合离线管线（Blender / Unreal / C++ + 代码）与 20–60 s 连续长镜按 `spec/EXTENSIONS.md` 实验扩展套用核心规则。
 > 读者：**Flash 级 / 低成本模型**。写法刻意「反悟性」：能写数字就写数字，能变检查项就不写感受；先照做，再谈风格。
-> 版本：`spec/VERSION` = 2.0（v1.0 存档于 `spec/archive/TASTE-v1.0.md`）。使用顺序见文末「执行协议」。
+> 版本：`spec/VERSION` = 2.1（v2.0 是 v2.1 的核心基线，未新增/改写任何一条不变量或核心规则；v2.1 = v2.0 + 带过期日的实验扩展档案，见 §12。v1.0 存档于 `spec/archive/TASTE-v1.0.md`）。使用顺序见文末「执行协议」。
 
 ## 0. 与模型版本解耦：什么会变，什么不变
 
@@ -197,3 +197,17 @@
 | INV-16 | 数据与科学诚实 | style_fidelity | gate | content review |
 | INV-17 | 时间纯函数与确定性 | technical | gate | grep + rerender |
 | INV-18 | 交付技术规格 | technical | gate | qa |
+
+---
+
+## 12. 实验扩展包（v2.1，非不变量 · `2027-03-31` 到期复核）
+
+> §1–§11 是核心规格（v2.0 冻结，本版未改）。以下是**带过期日的候选扩展**，只说明核心规格没覆盖的两类新生产形态怎么套现有门，**不进 `rules.json` 核心规则、不新增 lane 卡、不改评分维度**。证据为单源索引快照（`spec/EVIDENCE-OPUS56.md`，E1），晋升前需 ≥2 轮独立证据。
+
+| 扩展 | 触发 brief | 是什么 | 准入/必须新增 | 文档 |
+|---|---|---|---|---|
+| **EXT-M 混合工作流** | Blender / Unreal / C++ / HyperFrames + 代码；离线脚本渲染 | 工具链可换，18 条与全部门不变；帧仍须是时间纯函数 | 6 项管线检查：帧率总帧数、BT.709 色彩链、引擎外文字层、固定种子噪点/物理、运动不算白送状态、离线混音对成片时间码 | `spec/EXTENSIONS.md` §EXT-M |
+| **EXT-LT 连续长镜** | 20–60 s 单镜头 / one continuous shot / 一镜到底 | 0–1 次硬切的连续时间线；靠摄影机/变形/揭示换世界 | 状态密度 4–6/10 s 照旧（20 s ≥8、30 s ≥12、60 s ≥24）；哇点 55%–70%；声音锚点从「每硬切」改为「每状态转换」；字不能被动出画 | `spec/EXTENSIONS.md` §EXT-LT |
+| **5.6 运动词表** | 想不出事件怎么动 / 想避开模板入场 | 9 个 Skillry Motion Skill 标签候选：Smash Title 58 · Branch by Branch 58 · Chapter Label Stack 55 · Living Wordmark 21 · KPI Quad Strip 19 · Five Phone Fan 17 · Copy Card Correction 12 · Folder Grid Filing 8 · Share Shift Stacked Columns 6（n=254，策展标注，非实测流行度） | 仅作导演卡可选「运动语法」；每片 ≥3 种、每种只用一次；冲突时以 lane 为准 | `spec/vocab/opus56-motion-skills.md` |
+
+**怎么用**：命中触发词时 S0 追加读 `spec/EXTENSIONS.md`（+ 词表）；在 `DIRECTOR_CARD.md` §0 填「制作路径 / 镜头型」，§9 过对应自检。`ppt-autopsy` 的 flags 在扩展形态下仍是提醒线，用作者状态表 + 抽帧人工解释，写进项目 README。**解释不了就改；扩展不放宽观众体验，只放宽怎么产出。**

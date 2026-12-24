@@ -13,6 +13,7 @@
   },
   "watch_sources": [
     { "id": "awesome-opus5-5-videos", "repo": "https://github.com/yihui-dev/awesome-opus5-5-videos" },
+    { "id": "awesome-opus5-6-videos", "repo": "https://github.com/yihui-dev/awesome-opus5-6-videos" },
     { "id": "awesome-claude-5-5-videos", "repo": "https://github.com/athemeroy/awesome-claude-5-5-videos" },
     { "id": "awesome-fable5-2-videos", "repo": "https://github.com/yihui-dev/awesome-fable5-2-videos" },
     { "id": "mg-styles-15", "repo": "https://github.com/Vincentwei1021/mg-styles-15" }

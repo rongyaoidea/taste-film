@@ -1,6 +1,6 @@
 ---
 name: taste-film
-description: 纯代码视频审美规格与强制生产流程（服务 Flash 级 / 低成本模型）。任何纯代码视频、代码成片、Canvas/WebGL/SVG/Remotion 逐帧动画、代码 MG 动效、科普解释片、产品动效片、开场片、风格练习，在写第一行画面代码之前必须先调用。包含：TASTE.md v2.0 规格、18 条规则、11 张反例卡、5 张概念引擎卡、导演卡模板、反 PPT 体检脚本、盲评包生成与评分脚本、Opus/Fable 裁判与教练提示词、锚点/校准刷新机制。触发词：纯代码视频、代码视频、代码成片、代码逐帧、纯代码 MG、MG 动效、动态图形、motion graphics、科普解释片、动效宣传片、code video、审美规格、像 PPT、太快了、taste-film、TASTE.md。
+description: 纯代码/混合管线视频审美规格与强制生产流程（服务 Flash 级 / 低成本模型）。任何纯代码视频、代码成片、Canvas/WebGL/SVG/Remotion/HyperFrames 逐帧动画、Blender/Unreal/C++ 离线渲染短片、20–60 s 连续长镜、代码 MG 动效、科普解释片、产品动效片、开场片、风格练习，在写第一行画面代码之前必须先调用。包含：TASTE.md v2.1 规格、18 条规则、11 张反例卡、5 张概念引擎卡、导演卡模板、反 PPT 体检脚本、盲评包生成与评分脚本、Opus/Fable 裁判与教练提示词、锚点/校准刷新机制；v2.1 实验扩展：混合工作流（EXT-M）、连续长镜（EXT-LT）、9 个 Opus 5.6 运动语法候选（带频次与证据边界）。触发词：纯代码视频、代码视频、代码成片、代码逐帧、纯代码 MG、MG 动效、动态图形、motion graphics、科普解释片、动效宣传片、code video、审美规格、像 PPT、太快了、taste-film、TASTE.md、混合工作流、Blender、Unreal、HyperFrames、连续长镜、一镜到底、单镜头、20–60 秒、Opus 5.6。
 license: MIT
 compatibility: opencode, claude-code, windows, macos, linux
 ---
@@ -8,7 +8,7 @@ compatibility: opencode, claude-code, windows, macos, linux
 # taste-film — 纯代码视频审美协议（强制入口）
 
 > **SKILL_ROOT** = 本 `SKILL.md` 所在目录。下文所有路径都相对 `SKILL_ROOT`。读文件前先把 `SKILL_ROOT` 解析成绝对路径。
-> 当前规格版本见 `spec/VERSION`（v2.0）。本 skill 不替代规格，只强制你按顺序读它、照它做。
+> 当前规格版本见 `spec/VERSION`（v2.1：核心基线 v2.0 不变 + 带过期日的实验扩展 `spec/EXTENSIONS.md`）。本 skill 不替代规格，只强制你按顺序读它、照它做。
 > 服务对象：**Flash 级 / 低成本模型**。能照抄数字就不靠悟性；先照做，再谈风格。
 
 ## 为什么存在
@@ -30,11 +30,12 @@ Flash 级模型不缺「把代码跑起来」的能力，缺的是**导演决策
 
 ### S0 加载（1 分钟）
 读：
-- `SKILL_ROOT/TASTE.md`（v2.0：十诫、状态密度、对比保护、声音、验收门、Flash 协议）
+- `SKILL_ROOT/TASTE.md`（v2.1：十诫、状态密度、对比保护、声音、验收门、Flash 协议、§12 扩展索引）
 - `SKILL_ROOT/spec/rules.json`（18 条规则 ID）
 - `SKILL_ROOT/spec/ANTIPATTERNS.md`（反例卡 AP-01…AP-11）
 - 从 `SKILL_ROOT/spec/lanes/` 选 **1 张** 概念引擎卡（`01-lamination` / `02-print-registration` / `03-optical-instrument` / `04-archive-paper` / `05-mechanical-toy`，或新写一张）
 - 科普/数据片：确认「示意/重绘」声明与适用范围。
+- **条件阅读（命中才读）**：brief 是 **混合离线管线**（Blender / Unreal / C++ / HyperFrames + 代码）或 **20–60 s 单镜头 / 连续长镜 / 一镜到底** 时，追加读 `SKILL_ROOT/spec/EXTENSIONS.md` + `SKILL_ROOT/spec/vocab/opus56-motion-skills.md`（数据口径见 `spec/EVIDENCE-OPUS56.md`）；在导演卡 §0 填「制作路径 / 镜头型」、§9 过对应自检。扩展只放宽怎么产出，18 条规则与门照样全过。
 
 ### S1 导演卡（写代码前，必须）
 复制 `SKILL_ROOT/spec/DIRECTOR_CARD.md` 到项目 `DIRECTOR_CARD.md` 并逐项填写：
@@ -92,6 +93,9 @@ Flash 级模型不缺「把代码跑起来」的能力，缺的是**导演决策
 | 没哇点 | 在 55–70% 放一次结构重排/材质反转（铜液漫过、晶体重排、整屏翻纸），之前降级大效果 |
 | 声音廉价 | 写段落式编曲（breakdown/drop/抬升/解决）；分轨重配平；每个硬切 whoosh + sub impact；尾音淡出 |
 | 像模板/每片一样 | 换一张 lane 卡，用它的物理重新设计事件与转场 |
+| 长镜没事件 / 一路匀速推镜 | 走 EXT-LT：状态密度照旧（≥4×时长/10 个，20 s ≥8 / 30 s ≥12 / 60 s ≥24），每个状态写得出「A→B」；哇点 55%–70%；声音锚点改成每个状态转换一记；字不许被镜头带出画 |
+| 混合渲染翻车（偏色/错帧/缺字/随机颗粒/对不上拍） | 走 EXT-M 六查：fps×总帧数、渲染→编码一条显式 BT.709 链、文字在可控层排、噪点/物理固定种子两次渲染 hash 一致、默认粒子/景深不算状态、离线混音对成片时间码 ±2 帧 |
+| 想不出事件怎么动 | 翻 `spec/vocab/opus56-motion-skills.md` 9 个候选语法（Smash Title / Branch by Branch / Chapter Label Stack / Living Wordmark / KPI Quad Strip / Five Phone Fan / Copy Card Correction / Folder Grid Filing / Share Shift Stacked Columns）；先选 lane 物理再选词，每片 ≥3 种、每种入场只用一次 |
 
 ## 路径速查（相对 SKILL_ROOT）
 
@@ -99,6 +103,8 @@ Flash 级模型不缺「把代码跑起来」的能力，缺的是**导演决策
 |---|---|
 | 当前规格 / 版本 | `TASTE.md` / `spec/VERSION` |
 | 规则表 / 变更 / 校准 / 体检基线 | `spec/rules.json` / `spec/CHANGELOG.md` / `spec/CALIBRATION.md` / `spec/AUTOPSY_BASELINES.md` |
+| 扩展档案（实验，2027-03-31 到期） | `spec/EXTENSIONS.md`（EXT-M 混合工作流 / EXT-LT 连续长镜） |
+| 5.6 运动语法候选 + 证据快照 | `spec/vocab/opus56-motion-skills.md` / `spec/EVIDENCE-OPUS56.md` |
 | 引擎卡 | `spec/lanes/01…05-*.md` |
 | 反例卡 | `spec/ANTIPATTERNS.md` |
 | 导演卡模板 | `spec/DIRECTOR_CARD.md` |

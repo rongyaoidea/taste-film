@@ -4,7 +4,8 @@
 
 [![CI](https://github.com/rongyaoidea/taste-film/actions/workflows/ci.yml/badge.svg)](https://github.com/rongyaoidea/taste-film/actions/workflows/ci.yml)
 
-> 适用：模型写动画代码 → 无头浏览器逐帧截帧 → ffmpeg 编码的纯代码视频（Canvas 2D / WebGL / SVG / Remotion 等）。
+> 适用：模型写动画代码 → 逐帧渲染/无头截帧 → ffmpeg 编码的纯代码视频（Canvas 2D / WebGL / SVG / Remotion / HyperFrames 等）。
+> v2.1 实验扩展（`spec/EXTENSIONS.md`，2027-03-31 到期）：**混合离线管线**（Blender / Unreal / C++ / HyperFrames + 代码，EXT-M）与 **20–60 s 连续长镜**（EXT-LT）可套核心 18 条与全部门；9 个 Opus 5.6 运动语法候选在 `spec/vocab/opus56-motion-skills.md`。扩展不改不变量。
 > 不适用：AI 生图 / 外部视频模型路线；也不替代你的渲染器。
 
 ## 它解决什么
@@ -13,10 +14,11 @@ Flash 级模型不缺「把代码跑起来」的能力，缺的是**导演决策
 
 `taste-film` 把「Opus / Fable 参考片的审美」拆成 Flash 能照做的四件事：
 
-1. **规格**：`TASTE.md` v2.0 —— 十诫、状态密度、阅读预算、限定色板、对比保护、声音段落、验尸表、验收门。
-2. **模板**：`spec/DIRECTOR_CARD.md`（写代码前必填）+ 5 张概念引擎卡（层压 / 印刷套准 / 光学仪器 / 档案纸本 / 机械装置）+ 11 张反例卡。
+1. **规格**：`TASTE.md` v2.1（核心 = v2.0 —— 十诫、状态密度、阅读预算、限定色板、对比保护、声音段落、验尸表、验收门；另含 §12 实验扩展索引）。
+2. **模板**：`spec/DIRECTOR_CARD.md`（写代码前必填，v2.1 增「制作路径 / 镜头型」与 §9 扩展自检）+ 5 张概念引擎卡（层压 / 印刷套准 / 光学仪器 / 档案纸本 / 机械装置）+ 11 张反例卡。
 3. **体检验收**：`scripts/ppt-autopsy.mjs` 用机器指标查「像不像 PPT、有没有死段、音画是否对拍、色板是否漂移」。
 4. **盲评与进化**：`make-eval-pack.mjs` → Opus/Fable 按 `rubric/JUDGE_PROMPT.md` 匿名打分 → `score-judges.mjs` 解盲聚合、噪声线、校准判定、写账本。
+5. **实验扩展（v2.1，非不变量）**：`spec/EXTENSIONS.md`（EXT-M 混合工作流 6 项管线检查 / EXT-LT 连续长镜 5 条专属规则 + 30 s 模板）、`spec/vocab/opus56-motion-skills.md`（9 个 5.6 运动语法候选与策展频次）、`spec/EVIDENCE-OPUS56.md`（单源快照的取数与限制）。证据级别 E1，需 ≥2 轮独立验证才能晋升。
 
 ## 设计原则
 
@@ -104,11 +106,14 @@ node scripts/refresh-watch.mjs
 
 ```
 SKILL.md                        skill 入口（可安装到 OpenCode / Claude Code；所有路径相对 SKILL_ROOT）
-TASTE.md                        审美规格 v2.0（十诫/数字配方/验尸表/验收门/Flash 执行协议/维护）
+TASTE.md                        审美规格 v2.1（v2.0 核心 + §12 实验扩展索引）
 README.md / LICENSE (MIT)
 spec/
-  VERSION (2.0) · CHANGELOG.md · rules.json (18 条规则) · AUTOPSY_BASELINES.md
-  DIRECTOR_CARD.md              写代码前必填的导演卡模板
+  VERSION (2.1) · CHANGELOG.md · rules.json (18 条核心规则) · AUTOPSY_BASELINES.md
+  DIRECTOR_CARD.md              写代码前必填的导演卡模板（v2.1：§0 制作路径/镜头型；§9 扩展自检）
+  EXTENSIONS.md                 v2.1 实验扩展：EXT-M 混合工作流 / EXT-LT 连续长镜（2027-03-31 到期）
+  EVIDENCE-OPUS56.md            Opus 5.6 索引快照的量化证据与限制（E1）
+  vocab/opus56-motion-skills.md 9 个 Skillry Motion Skill 候选词表与策展频次
   ANTIPATTERNS.md               反例卡 AP-01…AP-11（含真实证据与修法）
   CALIBRATION.md                噪声线 0.4、锚点校验对、漂移记录模板
   AUTOPSY_BASELINES.md          8 支片的 ppt-autopsy 实测基线
@@ -156,7 +161,7 @@ examples/autopsy-sample.json    体检输出样例（已脱敏）
 | 会变的东西 | 处理 |
 |---|---|
 | Opus / Fable 换代 | 只更新 `rubric/judges.json` 槽位实际模型与 `spec/CALIBRATION.md`；重跑锚点校验对（外部参考应胜内部迭代基线），漂移则该轮作废重校准 |
-| 上游仓库有新成片/模板（awesome-opus5-5-videos、awesome-claude-5-5-videos、awesome-fable5-2-videos、mg-styles-15） | `node scripts/refresh-watch.mjs` 查看；人工挑同长度同类型新片 → 与旧锚点/内部片两两盲评 → 替换 `anchors/registry.json` 同角色旧片（旧 id 不重用，记 `retired`） |
+| 上游仓库有新成片/模板（awesome-opus5-5-videos、awesome-opus5-6-videos、awesome-claude-5-5-videos、awesome-fable5-2-videos、mg-styles-15） | `node scripts/refresh-watch.mjs` 查看；人工挑同长度同类型新片 → 与旧锚点/内部片两两盲评 → 替换 `anchors/registry.json` 同角色旧片（旧 id 不重用，记 `retired`）。5.6 索引目前只作 `watch_sources` 监控，不设锚点 |
 | 模型越强、审美水位上涨 | 不变量不动；趋势类引擎卡带 `expires`；阈值只在 ≥2 轮独立证据后改并写 `CHANGELOG.md` |
 | 连续失败出现新模式 | 反例卡先入库（≤30 张），再通过 `rubric/DISTILL_PROMPT.md` 提规则改动（≤5 条/次、需替换旧规则） |
 
@@ -169,7 +174,7 @@ examples/autopsy-sample.json    体检输出样例（已脱敏）
 
 ## 历史依据与致谢
 
-- 语料与参考：`awesome-claude-5-5-videos`（CC BY 4.0，athemeroy）、`awesome-opus5-5-videos`（yihui-dev）、`awesome-fable5-2-videos`（yihui-dev）、`mg-styles-15`（MIT，Vincentwei1021）。
+- 语料与参考：`awesome-claude-5-5-videos`（CC BY 4.0，athemeroy）、`awesome-opus5-5-videos`（yihui-dev）、`awesome-opus5-6-videos`（yihui-dev；仅 2026-12-22 索引快照，无成片，E1）、`awesome-fable5-2-videos`（yihui-dev）、`mg-styles-15`（MIT，Vincentwei1021）。
 - 五轮历史盲评：包豪斯 v1→v5 从 5.71 到 6.86（参考片五轮均值 7.17；同一参考片波动 6.86–7.43）；差距集中在 `concept_wow` 与 `motion_craft`。
 - 本规格由真实项目「开酥的物理 V1 → V2 → V2 慢板」的返工与用户反馈（「很像 ppt」「太快了」「主动调用审美规格」）蒸馏而来。
 

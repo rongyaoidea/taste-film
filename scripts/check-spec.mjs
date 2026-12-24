@@ -33,6 +33,30 @@ for (const ap of rules.antipatterns) {
 }
 for (const f of ['spec/CHANGELOG.md', 'spec/DIRECTOR_CARD.md', 'spec/CALIBRATION.md', 'spec/ANTIPATTERNS.md', 'spec/archive/TASTE-v1.0.md']) if (!exists(f)) errors.push(`missing ${f}`);
 
+// v2.1 实验扩展：文件存在 / 到期复核 / 词表齐全 / TASTE 索引
+const extFiles = ['spec/EXTENSIONS.md', 'spec/EVIDENCE-OPUS56.md', 'spec/vocab/opus56-motion-skills.md'];
+for (const f of extFiles) if (!exists(f)) errors.push(`missing extension file ${f}`);
+if (exists('spec/EXTENSIONS.md')) {
+  const ext = rd('spec/EXTENSIONS.md');
+  if (!ext.includes('EXT-M') || !ext.includes('EXT-LT')) errors.push('EXTENSIONS.md missing EXT-M or EXT-LT section');
+  if (!ext.includes('2027-03-31')) errors.push('EXTENSIONS.md missing expiry date 2027-03-31');
+}
+if (exists('spec/EVIDENCE-OPUS56.md')) {
+  const ev = rd('spec/EVIDENCE-OPUS56.md');
+  if (!ev.includes('254')) errors.push('EVIDENCE-OPUS56.md missing snapshot count 254');
+}
+if (exists('spec/vocab/opus56-motion-skills.md')) {
+  const vocab = rd('spec/vocab/opus56-motion-skills.md');
+  for (const s of ['Smash Title', 'Branch by Branch', 'Chapter Label Stack', 'Living Wordmark', 'KPI Quad Strip', 'Five Phone Fan', 'Copy Card Correction', 'Folder Grid Filing', 'Share Shift Stacked Columns']) if (!vocab.includes(s)) errors.push(`vocab missing skill: ${s}`);
+  if (!vocab.includes('2027-03-31')) errors.push('vocab missing expiry date 2027-03-31');
+}
+if (rules.extensions) {
+  for (const k of ['doc', 'vocab', 'evidence']) if (!rules.extensions[k] || !exists(rules.extensions[k])) errors.push(`rules.extensions.${k} missing or file not found`);
+  if (rules.extensions.expires && new Date(rules.extensions.expires) < new Date()) warnings.push(`extensions expired (${rules.extensions.expires}) — re-review spec/EXTENSIONS.md`);
+  info.extensions = { status: rules.extensions.status, expires: rules.extensions.expires };
+}
+for (const tag of ['EXT-M', 'EXT-LT', 'spec/EXTENSIONS.md']) if (!taste.includes(tag)) errors.push(`TASTE.md missing v2.1 extension index marker: ${tag}`);
+
 const lanes = fs.readdirSync(path.join(ROOT, 'spec', 'lanes')).filter((f) => f.endsWith('.md'));
 info.lanes = lanes.length;
 if (!lanes.length) errors.push('no lane cards'); if (lanes.length > rules.limits.lanes_max) errors.push(`lanes ${lanes.length} > cap ${rules.limits.lanes_max}`);
@@ -50,12 +74,13 @@ try {
   info.anchors = registry.anchors.length;
   info.anchors_source = registryFile;
   if (registry.valid_until && new Date(registry.valid_until) < new Date()) warnings.push(`anchors expired (${registry.valid_until})`);
+if (!(registry.watch_sources || []).some((s) => s.id === 'awesome-opus5-6-videos')) warnings.push('watch_sources missing awesome-opus5-6-videos (v2.1 monitor source)');
 } catch (e) { errors.push(`${registryFile} invalid JSON: ${e.message}`); }
 for (const a of registry.anchors || []) if (a.path && !fs.existsSync(a.path)) warnings.push(`anchor ${a.id} path missing (refresh registry or copy registry.example.json → registry.json): ${a.path}`);
 
 // 导演卡模板必填检查
 const card = rd('spec/DIRECTOR_CARD.md');
-for (const key of ['概念引擎', '状态表', '哇点', '色板与质感', '声音地图', '开写前 8 问']) if (!card.includes(key)) errors.push(`DIRECTOR_CARD missing section: ${key}`);
+for (const key of ['概念引擎', '状态表', '哇点', '色板与质感', '声音地图', '开写前 8 问', '制作路径', '镜头型', '扩展自检', 'EXT-M', 'EXT-LT']) if (!card.includes(key)) errors.push(`DIRECTOR_CARD missing section: ${key}`);
 
-console.log(JSON.stringify({ ok: errors.length === 0, version, rules: info.rules, antipatterns: info.antipatterns, lanes: info.lanes, anchors: info.anchors, errors, warnings }, null, 2));
+console.log(JSON.stringify({ ok: errors.length === 0, version, rules: info.rules, antipatterns: info.antipatterns, lanes: info.lanes, anchors: info.anchors, extensions: info.extensions || null, errors, warnings }, null, 2));
 if (errors.length) process.exit(1);

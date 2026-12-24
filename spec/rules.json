@@ -1,6 +1,6 @@
 {
-  "spec": "2.0",
-  "updated": "2026-12-21",
+  "spec": "2.1",
+  "updated": "2026-12-25",
   "noise_threshold": 0.4,
   "rules": [
     { "id": "INV-01", "title": "首 0.5 秒钩子", "dimension": "concept_wow", "severity": "taste", "check": "autopsy+judge", "summary": "首帧不为空；0.5 s 内主体可辨认；开场先给最强的图像/概念之一。" },
@@ -23,5 +23,6 @@
     { "id": "INV-18", "title": "交付技术规格", "dimension": "technical", "severity": "gate", "check": "qa", "summary": "时长误差 ≤1 帧；1920×1080@合同帧率；H.264 High yuv420p BT.709 tv faststart；AAC 48 kHz 立体声；无≥0.5s 黑段/≥0.4s 静音。" }
   ],
   "antipatterns": ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AP-08", "AP-09", "AP-10", "AP-11"],
-  "limits": { "core_rules_max": 18, "lanes_max": 8, "antipatterns_max": 30, "max_rule_changes_per_distill": 5, "evidence_rounds_to_promote": 2 }
+  "limits": { "core_rules_max": 18, "lanes_max": 8, "antipatterns_max": 30, "max_rule_changes_per_distill": 5, "evidence_rounds_to_promote": 2 },
+  "extensions": { "doc": "spec/EXTENSIONS.md", "vocab": "spec/vocab/opus56-motion-skills.md", "evidence": "spec/EVIDENCE-OPUS56.md", "status": "experimental", "expires": "2027-03-31" }
 }
